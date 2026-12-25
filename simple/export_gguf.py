@@ -93,9 +93,9 @@ def read_json(path, what):
 def main():
     p = argparse.ArgumentParser(description=__doc__.split("\n")[0])
     p.add_argument("--run", required=True, help="run directory with recipe.json and the *-model.pt files")
-    p.add_argument("--tokenizer", required=True)
-    p.add_argument("--model", default="conversation", choices=["conversation", "base"])
-    p.add_argument("--out", required=True)
+    p.add_argument("--tokenizer", required=True, help="path to the tokenizer JSON file")
+    p.add_argument("--model", default="conversation", choices=["conversation", "base"], help="which checkpoint to export (default: conversation)")
+    p.add_argument("--out", required=True, help="destination .gguf file path")
     a = p.parse_args()
 
     run, out = Path(a.run), Path(a.out)

@@ -18,8 +18,9 @@ SIZES = [(384, 6), (512, 8), (640, 10), (768, 12), (1024, 16)]
 
 def main():
     p = argparse.ArgumentParser()
-    p.add_argument("--data", required=True); p.add_argument("--seconds", type=int, default=120)
-    p.add_argument("--price", type=float, default=1.19)
+    p.add_argument("--data", required=True, help="the prepared data directory")
+    p.add_argument("--seconds", type=int, default=120, help="benchmark duration per model size in seconds (default: 120)")
+    p.add_argument("--price", type=float, default=1.19, help="hourly GPU price in USD for cost estimates (default: 1.19)")
     a = p.parse_args()
     updates = ovl.RECIPE["schedule"]["wikipedia_updates"]
     for dim, layers in SIZES:

@@ -25,8 +25,8 @@ import ovl  # noqa: E402
 
 def main():
     p = argparse.ArgumentParser()
-    p.add_argument("--run", required=True)
-    p.add_argument("--model", default="conversation", choices=["base", "conversation"])
+    p.add_argument("--run", required=True, help="run directory with *-model.pt checkpoints")
+    p.add_argument("--model", default="conversation", choices=["base", "conversation"], help="which checkpoint to export (default: conversation)")
     p.add_argument("--out", required=True, help="destination file (its parent directory must exist)")
     a = p.parse_args()
     source = Path(a.run) / f"{a.model}-model.pt"
